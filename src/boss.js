@@ -12,7 +12,7 @@ export const BOSSES=[
  q:{in:'He visto morir océanos. Tú serás un instante.',p2:'Interesante. Subiré la marea.',p3:'Entonces que caiga el cielo entero.',diz:'Imposible…',eat:'',par:'Predecible… no. Curioso.',die:'Por fin… silencio…'}}];
 export class Fight{
  constructor(g){this.g=g;const D=this.D=BOSSES[g.mi%4],loop=this.loop=g.mi/4|0,A=g.h.world.arena,L=g.L[1];this.A=A;this.t=0;this.ph=1;this.hz=[];this.side=[];this.say='';this.sayT=0;this.trail=[];this.ghost=[];this.gT=0;this.stg=0;this.diz=0;this.cue=null;this.inkT=0;this.beam=null;this.wall=0;this.pk=2;this.dm=0;this.dmT=0;this.decoys=[];
-  const est=(g.dps||0)*.4,B=D.B*L*Math.pow(5,loop)*(1+g.curse*.1),hp=cl(est*80,B*.55,B*4);
+  const est=(g.dps||0)*.4,B=D.B*L*Math.pow(5,loop)*(1+g.curse*.1),hp=cl(est*60,B*.55,B*3.4);
   const sp={id:D.id,n:D.n,el:D.el,t:99,sz:1,ult:'',mod:{}};const e=this.e={sp,t:99,el:D.el,ai:'jefe',x:A.x,z:A.z-9,y:0,h:0,vx:0,vz:0,kx:0,kz:0,hx:0,hz:1,sz:D.sz,r:D.r,hp,max:hp,dmg:0,flash:0,slow:0,frz:0,dot:0,dt:0,dd:0,hit:0,ph:0,stun:0,dead:0,born:9,boss:1,inv:1,hide:1};e.y=g.H(e.x,e.z);this.N=D.N*(.7+.3*L)*Math.pow(1.7,loop);
   this.a={jaw:.1,ja:.1,tilt:0,ti:0,roll:0,ro:0,sq:0,amp:1,am:1,ph:0,glow:0};
   // se va la horda

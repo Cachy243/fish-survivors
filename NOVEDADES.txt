@@ -1,2 +1,6 @@
-• El juego ahora también se descarga en .zip desde GitHub.
-• Si ves esto dentro del juego, ¡las actualizaciones automáticas funcionan!
+• 20 criaturas nuevas: ahora son 50, desde el Ajolote hasta el Fénix marino y Zaratán.
+• Dos animales nuevos para empezar: Caracol perla y Ajolote.
+• 4 biomas nuevos: Laguna de Perlas, Volcán Submarino, Mar Helado y Atlántida Perdida.
+• Poder del bioma con la tecla R: cada uno de los 8 biomas tiene el suyo.
+• Sorpresas en cada mapa: corrientes, anémonas que curan, lava, témpanos, runas y más.
+• Cada mar te toca con un bioma distinto, y los jefes se cansan si la pelea se alarga.

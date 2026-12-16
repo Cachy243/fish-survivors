@@ -1,6 +1,6 @@
 # Fish Survivors
 
-Juego de hordas en el océano: come, evoluciona en 30 animales y vence a 4 jefes. Para Windows 10 y 11 de 64 bits.
+Juego de hordas en el océano: come, evoluciona en 50 animales, explora 8 biomas y vence a 4 jefes. Para Windows 10 y 11 de 64 bits.
 
 **[Descargar el juego](https://github.com/Cachy243/fish-survivors/releases/latest/download/FishSurvivors.zip)**
 
@@ -15,6 +15,7 @@ Juego de hordas en el océano: come, evoluciona en 30 animales y vence a 4 jefes
 | Parry | F o clic derecho |
 | Embestida | Shift |
 | Definitiva | Q |
+| Poder del bioma | R |
 | Abrir, hablar, llamar al jefe | E |
 | Pausa / pantalla completa | Esc / F11 |
 

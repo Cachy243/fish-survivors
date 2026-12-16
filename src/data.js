@@ -34,7 +34,28 @@ S('cachalote','Cachalote',9,'agua',1.6,'tanque',{hp:130,armor:16},'+130 vida, +1
 S('mosasaurio','Mosasaurio',9,'veneno',1.65,'embestir',{rate:.16,speed:.08},'+16% cadencia, +8% velocidad','remolino'),
 S('leviatan','Leviatán',10,'rayo',1.8,'embestir',{dmg:.3,rate:.15},'+30% daño, +15% cadencia','tormenta'),
 S('kraken','Kraken',10,'abismo',1.6,'tirador',{proj:2,area:.15},'+2 proyectiles, +15% área','tinta'),
-S('cosmica','Ballena cósmica',10,'agua',1.75,'tanque',{hp:200,regen:4,dmg:.15},'+200 vida, +4 regeneración, +15% daño','canto')];
+S('cosmica','Ballena cósmica',10,'agua',1.75,'tanque',{hp:200,regen:4,dmg:.15},'+200 vida, +4 regeneración, +15% daño','canto'),
+S('caracol','Caracol perla',1,'veneno',1,'tanque',{regen:.4,hp:12},'+0.4 regeneración, +12 vida','pinchos'),
+S('ajolote','Ajolote',1,'hielo',1.05,'seguir',{regen:.5,luck:.06},'+0.5 regeneración, +6% suerte','glacial'),
+S('estrella','Estrella de mar',2,'rayo',1,'tanque',{regen:.6,thorns:8},'+0.6 regeneración, +8 espinas','tormenta'),
+S('mariposa','Pez mariposa',2,'veneno',1,'seguir',{magnet:.25,xp:.06},'+25% imán, +6% XP','canto'),
+S('erizo','Erizo de mar',3,'colmillo',1,'tanque',{thorns:24,armor:6},'+24 espinas, +6 armadura','pinchos'),
+S('volador','Pez volador',3,'hielo',1.15,'embestir',{jump:.35,speed:.07},'+35% salto, +7% velocidad','tsunami'),
+S('leon','Pez león',4,'veneno',1.15,'tirador',{dmg:.1,thorns:14},'+10% daño, +14 espinas','pinchos'),
+S('nutria','Nutria marina',4,'agua',1.2,'seguir',{food:.2,luck:.12},'+20% comida, +12% suerte','remolino'),
+S('pinguino','Pingüino',5,'hielo',1.2,'embestir',{speed:.1,crit:.05},'+10% velocidad, +5% crítico','glacial'),
+S('sepia','Sepia',5,'rayo',1.25,'tirador',{rate:.12,crit:.03},'+12% cadencia, +3% crítico','tinta'),
+S('foca','Foca',6,'agua',1.3,'seguir',{hp:45,magnet:.2},'+45 vida, +20% imán','canto'),
+S('dragon','Dragón de mar',6,'veneno',1.35,'flotar',{area:.16,regen:1},'+16% área, +1 regeneración','remolino'),
+S('luna','Pez luna',7,'agua',1.4,'tanque',{hp:80,armor:10},'+80 vida, +10 armadura','tsunami'),
+S('cocodrilo','Cocodrilo marino',7,'veneno',1.5,'embestir',{dmg:.17,steal:.008},'+17% daño, 0.8% robo de vida','frenesi'),
+S('morsa','Morsa',8,'hielo',1.4,'tanque',{hp:90,thorns:40},'+90 vida, +40 espinas','terremoto'),
+S('duende','Tiburón duende',8,'abismo',1.5,'embestir',{crit:.1,critd:.3},'+10% crítico, +30% daño crítico','tinta'),
+S('plesio','Plesiosaurio',9,'rayo',1.65,'seguir',{area:.18,rate:.12},'+18% área, +12% cadencia','tormenta'),
+S('dunkle','Dunkleosteus',9,'colmillo',1.55,'embestir',{armor:22,dmg:.2},'+22 armadura, +20% daño','terremoto'),
+S('fenix','Fénix marino',10,'colmillo',1.9,'embestir',{dmg:.32,speed:.12,crit:.08},'+32% daño, +12% velocidad, +8% crítico','frenesi'),
+S('zaratan','Zaratán',10,'veneno',1.75,'tanque',{hp:260,armor:30,regen:5},'+260 vida, +30 armadura, +5 regeneración','terremoto')];
+export const START={payaso:'burbujas',camaron:'mordida',medusita:'descarga',caracol:'aura',ajolote:'lanza'};
 export const SP=Object.fromEntries(SPECIES.map(s=>[s.id,s]));
 export const byTier=t=>SPECIES.filter(s=>s.t===t);
 export const FOODREQ=[0,34,105,240,450,900,1700,2900,4600,7000];// comida para pasar de nivel t a t+1
@@ -71,8 +92,15 @@ export const SHRINE=[['dmg',.08,'% daño'],['rate',.07,'% cadencia'],['area',.08
 export const META=[['hp','Vida',10,10,'+10 vida inicial'],['dmg','Daño',.04,10,'+4% daño'],['speed','Velocidad',.02,6,'+2% velocidad'],['regen','Regeneración',.2,6,'+0.2 vida/s'],['luck','Suerte',.05,8,'+5% suerte'],['xp','Experiencia',.04,8,'+4% XP'],['food','Apetito',.05,8,'+5% comida'],['magnet','Imán',.1,5,'+10% imán'],['gold','Monedas',.06,6,'+6% monedas'],['reroll','Cambiar cartas',1,5,'+1 cambio por partida'],['banish','Quitar cartas',1,4,'+1 carta eliminada por partida'],['revive','Segunda vida',1,1,'Revives una vez por partida']];
 export const LIGAS=[['Charco',1,1],['Arrecife',1.35,1.4],['Mar abierto',1.8,1.9],['Fosa',2.5,2.6],['Abismo',3.6,3.6]];
 export const MAPT=330;
+// Poderes de bioma (tecla R)
+export const POW={coral:['Muralla de coral','Corales afilados brotan a tu alrededor',56,'colmillo'],perla:['Perla gigante','Te protege 4 s y cura el 25% de tu vida',20,'agua'],ancla:['Ancla fantasma','Un ancla enorme cae y aplasta a la horda',28,'abismo'],erupcion:['Erupción','Columnas de lava bajo tus enemigos',54,'colmillo'],raices:['Raíces vivas','Atrapan y envenenan a todos los cercanos',57,'veneno'],ventisca:['Ventisca','Llueven témpanos que congelan',51,'hielo'],vacio:['Agujero del abismo','Absorbe a la horda y explota',7,'abismo'],tridente:['Tridentes de luz','Caen sobre los enemigos más fuertes',27,'rayo']};
+// st = en qué mar aparece; cada mar tiene dos biomas posibles
 export const MAPS=[
-{n:'Arrecife Coral',top:[.42,.9,.95],bot:[.07,.5,.66],fog:.0125,sand:[.93,.84,.62],rock:[.55,.5,.62],hi:[.55,.8,.5],sun:[1.08,1.05,.95],amb:[.62,.76,.82],cau:.5,cor:70,kelp:60,rock2:34,ruin:5,glow:0},
-{n:'Cementerio de Barcos',top:[1,.78,.5],bot:[.16,.36,.46],fog:.0135,sand:[.86,.7,.5],rock:[.46,.42,.48],hi:[.6,.6,.42],sun:[1.16,.98,.78],amb:[.66,.66,.72],cau:.44,cor:30,kelp:45,rock2:26,ruin:4,ships:4,ribs:9,glow:0},
-{n:'Bosque Hundido',top:[.35,.78,.55],bot:[.04,.3,.3],fog:.0145,sand:[.5,.62,.4],rock:[.33,.42,.38],hi:[.3,.62,.34],sun:[.98,1.06,.82],amb:[.5,.68,.6],cau:.42,cor:34,kelp:190,rock2:30,ruin:18,glow:0},
-{n:'Fosa Abisal',top:[.2,.22,.5],bot:[.035,.04,.14],fog:.0155,sand:[.3,.28,.5],rock:[.2,.18,.38],hi:[.16,.5,.58],sun:[.78,.8,1.1],amb:[.5,.5,.78],cau:.12,cor:70,kelp:40,rock2:44,ruin:8,glow:1}];
+{n:'Arrecife Coral',st:0,top:[.42,.9,.95],bot:[.07,.5,.66],fog:.0125,sand:[.93,.84,.62],rock:[.55,.5,.62],hi:[.55,.8,.5],sun:[1.08,1.05,.95],amb:[.62,.76,.82],cau:.5,cor:70,kelp:60,rock2:34,ruin:5,glow:0,pw:'coral',ev:'corr',tip:'Las corrientes te empujan a toda velocidad',nat:['payaso','cirujano','angel','mariposa','leon','delfin','tortuga','globo','blanco','luna']},
+{n:'Laguna de Perlas',st:0,top:[1,.74,.88],bot:[.44,.32,.66],fog:.0125,sand:[.95,.77,.81],rock:[.64,.48,.72],hi:[.98,.66,.8],sun:[1.08,1,1.04],amb:[.72,.64,.8],cau:.46,cor:46,kelp:20,rock2:24,ruin:0,glow:0,ct:[[1,.6,.8],[1,.85,.95],[.75,.6,1],[1,.75,.6]],pr:[['spon',26,9,1,2.3,{col:.5,top:2.4}],['anem',34,9,1,2],['perl',9,18,1.2,2.2,{col:1,top:1.6,poi:1.6,gap:5}]],pw:'perla',ev:'anem',tip:'Las anémonas grandes te curan',nat:['medusita','caracol','ajolote','estrella','caballito','medusa','raya','foca','nutria','luna','cosmica']},
+{n:'Cementerio de Barcos',st:1,top:[1,.78,.5],bot:[.16,.36,.46],fog:.0135,sand:[.86,.7,.5],rock:[.46,.42,.48],hi:[.6,.6,.42],sun:[1.16,.98,.78],amb:[.66,.66,.72],cau:.44,cor:30,kelp:45,rock2:26,ruin:4,ships:4,ribs:9,glow:0,pw:'ancla',ev:'canon',tip:'Cañones fantasma disparan a todos',nat:['cangrejo','erizo','barracuda','pulpo','martillo','blanco','calamarg','duende','megalodon','nutria']},
+{n:'Volcán Submarino',st:1,top:[.62,.22,.16],bot:[.15,.06,.11],fog:.0135,sand:[.34,.28,.31],rock:[.23,.19,.22],hi:[.42,.27,.25],sun:[1.28,.92,.76],amb:[.7,.54,.56],cau:.08,cor:22,kelp:0,rock2:30,ruin:0,glow:0,lava:1,ct:[[1.1,.4,.25],[1.2,.65,.2],[.8,.3,.4]],pr:[['basal',34,10,.9,2,{col:.9,top:3,gap:2,poi:.9}],['cono',8,26,1.3,2.3,{col:2.2,top:2.6,gap:8,poi:3}]],pw:'erupcion',ev:'geiser',tip:'Las grietas escupen lava: úsalas contra la horda',nat:['camaron','estrella','erizo','pirana','anguila','cocodrilo','martillo','dunkle','fenix','leon','mosasaurio']},
+{n:'Bosque Hundido',st:2,top:[.35,.78,.55],bot:[.04,.3,.3],fog:.0145,sand:[.5,.62,.4],rock:[.33,.42,.38],hi:[.3,.62,.34],sun:[.98,1.06,.82],amb:[.5,.68,.6],cau:.42,cor:34,kelp:190,rock2:30,ruin:18,glow:0,pw:'raices',ev:'flor',tip:'Toca las flores brillantes: XP y velocidad',nat:['caballito','ajolote','nutria','dragon','cocodrilo','pulpo','calamar','tortuga','zaratan','mosasaurio','raya']},
+{n:'Mar Helado',st:2,top:[.84,.96,1],bot:[.34,.6,.8],fog:.0125,sand:[.84,.92,.99],rock:[.6,.77,.92],hi:[1,1.02,1.05],sun:[.98,1.02,1.08],amb:[.56,.66,.8],cau:.3,cor:16,kelp:0,rock2:22,ruin:0,glow:0,ice:1,ct:[[.6,.9,1.1],[.8,.8,1.1],[.5,.75,1]],pr:[['berg',40,10,1,2.4,{col:.8,top:3,gap:3,poi:.9}],['crys',34,9,.8,1.7,{t:[[.6,1,1.15],[.8,.85,1.2]]}]],pw:'ventisca',ev:'carambano',tip:'Caen témpanos: congelan a quien golpean',nat:['ajolote','volador','pinguino','foca','narval','morsa','orca','cachalote','luna','espada','caballito']},
+{n:'Fosa Abisal',st:3,top:[.2,.22,.5],bot:[.035,.04,.14],fog:.0155,sand:[.3,.28,.5],rock:[.2,.18,.38],hi:[.16,.5,.58],sun:[.78,.8,1.1],amb:[.5,.5,.78],cau:.12,cor:70,kelp:40,rock2:44,ruin:8,glow:1,pw:'vacio',ev:'chorro',tip:'Los chorros te lanzan muy alto',nat:['rape','calamarg','duende','medusa','anguila','sepia','dunkle','kraken','leviatan','cosmica']},
+{n:'Atlántida Perdida',st:3,top:[.36,.84,.9],bot:[.05,.2,.4],fog:.0125,sand:[.66,.72,.7],rock:[.46,.54,.64],hi:[.86,.76,.42],sun:[1.12,1.04,.84],amb:[.56,.68,.82],cau:.55,cor:34,kelp:36,rock2:16,ruin:0,glow:0,tiles:1,ct:[[1,.8,.35],[.4,.9,.95],[.9,.5,.8]],pr:[['gcol',46,12,1.1,2,{col:.7,top:5,gap:3,poi:.8}],['temp',5,30,1.5,2.1,{gap:11,poi:4,flat:1,col:0}],['estat',9,20,1.2,2,{col:1,top:4,gap:5,poi:1.4}]],pw:'tridente',ev:'runa',tip:'Las runas doradas aumentan tu daño',nat:['espada','delfin','narval','sepia','plesio','cachalote','zaratan','leviatan','fenix','orca','angel']}];

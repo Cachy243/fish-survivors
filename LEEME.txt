@@ -9,5 +9,5 @@ Actualizar en el menú. No lo guardes en Archivos de programa.
 
 CONTROLES
 WASD: nadar | Ratón: cámara | Espacio: subir y planear
-F o clic derecho: parry | Shift: embestida | Q: definitiva
+F o clic derecho: parry | Shift: embestida | Q: definitiva | R: poder del bioma
 E: abrir, hablar y llamar al jefe | Esc: pausa | F11: pantalla completa
