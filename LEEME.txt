@@ -1,0 +1,13 @@
+FISH SURVIVORS
+
+1. Extrae esta carpeta (clic derecho > Extraer todo).
+2. Abre FishSurvivors.exe. No se instala.
+3. Si Windows muestra un aviso azul: Más información > Ejecutar de todas formas.
+
+El juego se actualiza solo: cuando haya una versión nueva, verás el botón
+Actualizar en el menú. No lo guardes en Archivos de programa.
+
+CONTROLES
+WASD: nadar | Ratón: cámara | Espacio: subir y planear
+F o clic derecho: parry | Shift: embestida | Q: definitiva
+E: abrir, hablar y llamar al jefe | Esc: pausa | F11: pantalla completa
