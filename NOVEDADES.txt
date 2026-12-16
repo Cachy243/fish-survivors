@@ -1,0 +1,4 @@
+• El juego ya se actualiza solo: cuando haya una versión nueva, verás un botón en el menú.
+• 4 jefes con escena de entrada, 3 fases y ataques propios.
+• Parry con F o clic derecho.
+• Mar nuevo: Cementerio de Barcos.

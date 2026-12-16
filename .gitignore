@@ -1,0 +1,6 @@
+node_modules/
+app/game.js
+win/app/
+win/winres/
+win/*.syso
+*.exe

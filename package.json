@@ -1,0 +1,7 @@
+{
+  "name": "fish-survivors",
+  "private": true,
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --target=es2022 --outfile=app/game.js --log-level=warning" },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

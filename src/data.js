@@ -1,0 +1,78 @@
+export const ELS={agua:['Agua','#4fc3ff'],hielo:['Hielo','#b8f3ff'],veneno:['Veneno','#9be84a'],colmillo:['Colmillo','#ff7a5c'],abismo:['Abismo','#b78bff'],rayo:['Rayo','#ffe14a']};
+const CY=['rayo','agua','hielo','veneno','colmillo','abismo'];// cada uno le gana al siguiente
+export const eff=(a,d)=>{if(!a||!d)return 1;const i=CY.indexOf(a),j=CY.indexOf(d);return(i+1)%6===j?1.6:(j+1)%6===i?.65:1};
+export const beats=a=>CY[(CY.indexOf(a)+1)%6];
+// id, nombre, nivel, elemento, escala, IA, ADN (bonos que se quedan), texto, definitiva
+const S=(id,n,t,el,sz,ai,mod,txt,ult)=>({id,n,t,el,sz,ai,mod,txt,ult});
+export const SPECIES=[
+S('payaso','Pez payaso',1,'agua',1,'seguir',{speed:.06},'+6% velocidad','remolino'),
+S('camaron','Camarón',1,'colmillo',1,'seguir',{dmg:.08},'+8% daño','frenesi'),
+S('medusita','Medusita',1,'rayo',.95,'flotar',{rate:.07},'+7% cadencia','tormenta'),
+S('cirujano','Pez cirujano',2,'agua',1,'seguir',{speed:.06,crit:.04},'+6% velocidad, +4% crítico','remolino'),
+S('cangrejo','Cangrejo',2,'colmillo',1,'tanque',{armor:8,hp:15},'+8 armadura, +15 vida','terremoto'),
+S('caballito','Caballito de mar',2,'hielo',1,'flotar',{luck:.12,xp:.06},'+12% suerte, +6% XP','glacial'),
+S('globo','Pez globo',3,'veneno',1.05,'tanque',{thorns:14,hp:20},'+14 espinas, +20 vida','pinchos'),
+S('calamar','Calamar',3,'abismo',1.1,'tirador',{rate:.1},'+10% cadencia','tinta'),
+S('angel','Pez ángel',3,'agua',1.1,'seguir',{regen:.6,magnet:.2},'+0.6 regeneración, +20% imán','canto'),
+S('pirana','Piraña',4,'colmillo',1.05,'embestir',{dmg:.12,crit:.04},'+12% daño, +4% crítico','frenesi'),
+S('medusa','Medusa',4,'rayo',1.15,'flotar',{area:.14},'+14% área','tormenta'),
+S('tortuga','Tortuga',4,'hielo',1.15,'tanque',{armor:14,hp:35},'+14 armadura, +35 vida','glacial'),
+S('barracuda','Barracuda',5,'colmillo',1.3,'embestir',{speed:.1,critd:.25},'+10% velocidad, +25% daño crítico','frenesi'),
+S('pulpo','Pulpo',5,'abismo',1.1,'tirador',{proj:1},'+1 proyectil','tinta'),
+S('raya','Manta raya',5,'veneno',1.35,'seguir',{magnet:.3,jump:.2,area:.08},'+30% imán, +20% salto, +8% área','tsunami'),
+S('delfin','Delfín',6,'agua',1.2,'seguir',{xp:.12,speed:.07},'+12% XP, +7% velocidad','canto'),
+S('anguila','Anguila eléctrica',6,'rayo',1.35,'embestir',{rate:.14},'+14% cadencia','tormenta'),
+S('espada','Pez espada',6,'hielo',1.4,'embestir',{crit:.09,critd:.2},'+9% crítico, +20% daño crítico','pinchos'),
+S('martillo','Tiburón martillo',7,'colmillo',1.35,'embestir',{dmg:.16,hp:30},'+16% daño, +30 vida','terremoto'),
+S('rape','Rape abisal',7,'abismo',1.1,'tirador',{luck:.22,gold:.2},'+22% suerte, +20% monedas','tinta'),
+S('narval','Narval',7,'hielo',1.4,'seguir',{proj:1,crit:.04},'+1 proyectil, +4% crítico','pinchos'),
+S('blanco','Tiburón blanco',8,'colmillo',1.45,'embestir',{dmg:.18,steal:.01},'+18% daño, 1% robo de vida','frenesi'),
+S('orca','Orca',8,'hielo',1.45,'seguir',{hp:70,regen:1.5,armor:8},'+70 vida, +1.5 regeneración, +8 armadura','glacial'),
+S('calamarg','Calamar gigante',8,'abismo',1.5,'tirador',{area:.2,rate:.08},'+20% área, +8% cadencia','tinta'),
+S('megalodon','Megalodón',9,'colmillo',1.6,'embestir',{dmg:.25,crit:.06},'+25% daño, +6% crítico','frenesi'),
+S('cachalote','Cachalote',9,'agua',1.6,'tanque',{hp:130,armor:16},'+130 vida, +16 armadura','tsunami'),
+S('mosasaurio','Mosasaurio',9,'veneno',1.65,'embestir',{rate:.16,speed:.08},'+16% cadencia, +8% velocidad','remolino'),
+S('leviatan','Leviatán',10,'rayo',1.8,'embestir',{dmg:.3,rate:.15},'+30% daño, +15% cadencia','tormenta'),
+S('kraken','Kraken',10,'abismo',1.6,'tirador',{proj:2,area:.15},'+2 proyectiles, +15% área','tinta'),
+S('cosmica','Ballena cósmica',10,'agua',1.75,'tanque',{hp:200,regen:4,dmg:.15},'+200 vida, +4 regeneración, +15% daño','canto')];
+export const SP=Object.fromEntries(SPECIES.map(s=>[s.id,s]));
+export const byTier=t=>SPECIES.filter(s=>s.t===t);
+export const FOODREQ=[0,34,105,240,450,900,1700,2900,4600,7000];// comida para pasar de nivel t a t+1
+export const ULTS={remolino:['Remolino','Un vórtice atrapa y tritura a la horda'],frenesi:['Frenesí','Te comes lo que toques durante 6 s'],tormenta:['Tormenta','Rayos sobre toda la horda'],terremoto:['Terremoto','Golpe enorme a tu alrededor'],glacial:['Glaciación','Congela todo durante 4 s'],pinchos:['Lluvia de púas','Púas en todas direcciones'],tinta:['Marea negra','Tinta que frena y envenena'],canto:['Canto del mar','Ondas que empujan y te curan'],tsunami:['Tsunami','Una ola gigante arrasa al frente']};
+export const RAR=[['Común','#9fc3cc',1],['Poco común','#6fe08a',1.35],['Raro','#4fb4ff',1.8],['Épico','#c77dff',2.5],['Legendario','#ffc233',3.5]];
+// armas: base y mejoras posibles
+const W=(id,n,el,ic,d,b,up)=>({id,n,el,ic,d,b,up});
+export const WEAPONS=[
+W('burbujas','Burbujas','agua',0,'Burbujas que persiguen al más cercano',{dmg:13,cd:.85,n:2,area:1,sp:20,pierce:1},{dmg:.2,n:.5,cd:.1,pierce:.5}),
+W('mordida','Mordida','colmillo',5,'Un mordisco enorme hacia delante',{dmg:27,cd:.95,n:1,area:1,sp:0},{dmg:.2,area:.14,cd:.1,n:.34}),
+W('descarga','Descarga','rayo',4,'Un rayo que salta entre enemigos',{dmg:15,cd:1.15,n:3,area:1,sp:0},{dmg:.2,n:.9,cd:.1,area:.12}),
+W('puas','Púas de erizo','veneno',3,'Dispara púas en círculo',{dmg:12,cd:1.5,n:8,area:1,sp:22,pierce:2},{dmg:.2,n:1.6,cd:.1,pierce:.6}),
+W('tinta','Nube de tinta','abismo',6,'Charcos que hacen daño y frenan',{dmg:8,cd:2.4,n:1,area:1,sp:0},{dmg:.22,area:.14,cd:.1,n:.4}),
+W('remolino','Remolino','agua',7,'Un torbellino que arrastra enemigos',{dmg:9,cd:3.6,n:1,area:1,sp:7},{dmg:.22,area:.14,cd:.1,n:.34}),
+W('caracolas','Caracolas','colmillo',8,'Giran a tu alrededor',{dmg:16,cd:.5,n:2,area:1,sp:2.6},{dmg:.2,n:.5,area:.12,sp:.12}),
+W('lanza','Lanza de hielo','hielo',9,'Atraviesa a toda la fila y frena',{dmg:30,cd:1.35,n:1,area:1,sp:34,pierce:6},{dmg:.2,n:.4,cd:.1,area:.12}),
+W('aura','Aura tóxica','veneno',10,'Quema a todo lo que se acerca',{dmg:6,cd:.4,n:1,area:1,sp:0},{dmg:.22,area:.12,cd:.07}),
+W('sonar','Sonar','abismo',11,'Una onda que golpea y empuja',{dmg:19,cd:2.3,n:1,area:1,sp:20},{dmg:.2,area:.14,cd:.11}),
+W('minas','Minas marinas','colmillo',12,'Deja minas que explotan',{dmg:40,cd:1.9,n:1,area:1,sp:0},{dmg:.2,area:.13,cd:.1,n:.4}),
+W('cardumen','Cardumen aliado','hielo',13,'Pececitos que cazan por ti',{dmg:12,cd:.7,n:3,area:1,sp:22},{dmg:.2,n:.6,cd:.09})];
+export const WP=Object.fromEntries(WEAPONS.map(w=>[w.id,w]));
+export const UPN={dmg:'daño',n:'proyectil',cd:'cadencia',area:'área',pierce:'perforación',sp:'velocidad'};
+const P=(id,n,k,v,ic,u)=>({id,n,k,v,ic,u});
+export const PASSIVES=[P('fuerza','Mandíbula fuerte','dmg',.09,5,'% daño'),P('ritmo','Corriente veloz','rate',.08,14,'% cadencia'),P('amplitud','Marea alta','area',.1,11,'% área'),P('multi','Desove','proj',.5,13,' proyectil'),P('vida','Corazón de coral','hp',20,15,' vida'),P('regen','Esponja','regen',.5,16,' vida/s'),P('armadura','Caparazón','armor',7,17,' armadura'),P('veloz','Aletas largas','speed',.07,18,'% velocidad'),P('iman','Línea lateral','magnet',.25,19,'% imán'),P('suerte','Perla de la suerte','luck',.12,20,'% suerte'),P('saber','Memoria de delfín','xp',.09,21,'% XP'),P('critico','Colmillo afilado','crit',.06,22,'% crítico'),P('gula','Gula','food',.14,23,'% comida')];
+export const PV=Object.fromEntries(PASSIVES.map(p=>[p.id,p]));
+const I=(id,n,r,d,ic,mod)=>({id,n,r,d,ic,mod});
+export const ITEMS=[
+I('perla','Perla pulida',0,'+7% daño',20,{dmg:.07}),I('aleta','Aleta ligera',0,'+6% velocidad',18,{speed:.06}),I('concha','Concha dura',0,'+6 armadura',17,{armor:6}),I('alga','Alga nutritiva',0,'+18 vida y +0.3 regeneración',16,{hp:18,regen:.3}),I('diente','Diente de leche',0,'+5% crítico',22,{crit:.05}),I('migas','Migas de pan',0,'+10% comida',23,{food:.1}),
+I('anzuelo','Anzuelo dorado',1,'+20% monedas y +8% suerte',24,{gold:.2,luck:.08}),I('erizo','Erizo de bolsillo',1,'+18 espinas',3,{thorns:18}),I('reloj','Reloj hundido',1,'+9% cadencia',14,{rate:.09}),I('bolsa','Bolsa de aire',1,'Un escudo bloquea un golpe cada 18 s',0,{shield:1}),I('bateria','Pila oxidada',1,'8% de lanzar un rayo al matar',4),I('huevo','Huevo de pez globo',1,'8% de explotar al matar',12),
+I('vampiro','Diente de lamprea',2,'+2% robo de vida',5,{steal:.02}),I('ojo','Ojo del abismo',2,'+30% daño a élites y jefes',25,{elite:.3}),I('escama','Escama helada',2,'20% de congelar al golpear',9),I('gemelo','Caracola gemela',2,'+1 proyectil',8,{proj:1}),I('lupa','Gota mágica',2,'+14% área y +10% XP',11,{area:.14,xp:.1}),
+I('corona','Corona de coral',3,'+28% daño',26,{dmg:.28}),I('tridente','Tridente antiguo',3,'Tormenta cada 8 s',27),I('ancla','Ancla fantasma',3,'Revives una vez',28),I('nucleo','Corazón del mar',3,'+20% cadencia y +20% área',15,{rate:.2,area:.2})];
+export const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+export const SHRINE=[['dmg',.08,'% daño'],['rate',.07,'% cadencia'],['area',.08,'% área'],['hp',22,' vida'],['regen',.6,' vida/s'],['armor',7,' armadura'],['speed',.06,'% velocidad'],['crit',.05,'% crítico'],['critd',.18,'% daño crítico'],['luck',.12,'% suerte'],['xp',.08,'% XP'],['magnet',.25,'% imán'],['food',.12,'% comida'],['gold',.15,'% monedas']];
+export const META=[['hp','Vida',10,10,'+10 vida inicial'],['dmg','Daño',.04,10,'+4% daño'],['speed','Velocidad',.02,6,'+2% velocidad'],['regen','Regeneración',.2,6,'+0.2 vida/s'],['luck','Suerte',.05,8,'+5% suerte'],['xp','Experiencia',.04,8,'+4% XP'],['food','Apetito',.05,8,'+5% comida'],['magnet','Imán',.1,5,'+10% imán'],['gold','Monedas',.06,6,'+6% monedas'],['reroll','Cambiar cartas',1,5,'+1 cambio por partida'],['banish','Quitar cartas',1,4,'+1 carta eliminada por partida'],['revive','Segunda vida',1,1,'Revives una vez por partida']];
+export const LIGAS=[['Charco',1,1],['Arrecife',1.35,1.4],['Mar abierto',1.8,1.9],['Fosa',2.5,2.6],['Abismo',3.6,3.6]];
+export const MAPT=330;
+export const MAPS=[
+{n:'Arrecife Coral',top:[.42,.9,.95],bot:[.07,.5,.66],fog:.0125,sand:[.93,.84,.62],rock:[.55,.5,.62],hi:[.55,.8,.5],sun:[1.08,1.05,.95],amb:[.62,.76,.82],cau:.5,cor:70,kelp:60,rock2:34,ruin:5,glow:0},
+{n:'Cementerio de Barcos',top:[1,.78,.5],bot:[.16,.36,.46],fog:.0135,sand:[.86,.7,.5],rock:[.46,.42,.48],hi:[.6,.6,.42],sun:[1.16,.98,.78],amb:[.66,.66,.72],cau:.44,cor:30,kelp:45,rock2:26,ruin:4,ships:4,ribs:9,glow:0},
+{n:'Bosque Hundido',top:[.35,.78,.55],bot:[.04,.3,.3],fog:.0145,sand:[.5,.62,.4],rock:[.33,.42,.38],hi:[.3,.62,.34],sun:[.98,1.06,.82],amb:[.5,.68,.6],cau:.42,cor:34,kelp:190,rock2:30,ruin:18,glow:0},
+{n:'Fosa Abisal',top:[.2,.22,.5],bot:[.035,.04,.14],fog:.0155,sand:[.3,.28,.5],rock:[.2,.18,.38],hi:[.16,.5,.58],sun:[.78,.8,1.1],amb:[.5,.5,.78],cau:.12,cor:70,kelp:40,rock2:44,ruin:8,glow:1}];
