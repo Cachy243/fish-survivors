@@ -95,7 +95,7 @@ func main() {
 	}
 	host := ln.Addr().String()
 	var mu sync.Mutex
-	n, last := 0, time.Now().Add(60*time.Second) // un minuto para que abra la ventana
+	n, last := 0, time.Now().Add(10*time.Minute) // en una PC lenta el navegador puede tardar varios minutos en abrir
 	sub, _ := fs.Sub(files, "app")
 	fsrv := http.FileServer(http.FS(sub))
 	mux := http.NewServeMux()
@@ -171,12 +171,18 @@ func main() {
 		<-r.Context().Done()
 		mu.Lock()
 		n--
-		last = time.Now().Add(6 * time.Second)
+		last = time.Now().Add(15 * time.Second)
 		mu.Unlock()
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		if r.URL.Path == "/" {
+			// al recargar, la página tarda en volver a conectarse: se le da un minuto
+			mu.Lock()
+			if t := time.Now().Add(time.Minute); t.After(last) {
+				last = t
+			}
+			mu.Unlock()
 			b, _ := fs.ReadFile(sub, "index.html")
 			js := `<script>(()=>{const k=new URLSearchParams(location.search).get('k')||'';new EventSource('/alive?k='+k);let q=Promise.resolve();window.nLoad=()=>fetch('/load?k='+k).then(r=>r.ok?r.text():'');window.nSave=s=>q=q.then(()=>fetch('/save?k='+k,{method:'POST',body:s,keepalive:true})).catch(()=>{});let z=0;window.nUpd=()=>fetch('/upd?k='+k).then(r=>r.json()).then(q=>{if(q.st==='listo'&&!z){z=1;setTimeout(()=>{const t=()=>fetch('/upd?k='+k).then(r=>r.json()).then(n=>{if(n.now!==q.now)location.reload();else setTimeout(t,400)}).catch(()=>setTimeout(t,400));t()},1500)}return q});window.nUpdGo=()=>fetch('/updgo?k='+k,{method:'POST'})})()</script>`
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")

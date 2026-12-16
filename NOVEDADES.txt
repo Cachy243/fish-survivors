@@ -1,1 +1,1 @@
-• El menú ahora muestra al creador: divinedestiny.
+• Linux: el juego ya no se cierra solo si el navegador tarda en abrir.
