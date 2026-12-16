@@ -15,7 +15,7 @@ Juego de hordas en el océano: come, evoluciona en 50 animales, explora 8 biomas
 
 1. Abre `FishSurvivors.deb` con doble clic y pulsa **Instalar**.
 2. Búscalo en el menú de aplicaciones como **Fish Survivors**.
-3. El juego se abre en una ventana de tu navegador. Va mejor con Chrome, Brave o Chromium.
+3. El juego se abre en su propia ventana. Con F11 se pone en pantalla completa.
 
 ## Actualizaciones
 

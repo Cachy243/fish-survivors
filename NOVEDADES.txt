@@ -1,1 +1,2 @@
-• Linux: el juego ya no se cierra solo si el navegador tarda en abrir.
+• Linux: el juego ahora tiene su propia ventana y ya no se abre en el navegador.
+• Para tenerla, descarga e instala una vez el archivo .deb nuevo. Tu partida no se borra.

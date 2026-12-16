@@ -22,6 +22,31 @@ import (
 //go:embed app
 var files embed.FS
 
+// ventana es el programa con la ventana propia. Lo instala el .deb y no cambia al actualizar
+const ventana = "/opt/fish-survivors/ventana/fish-survivors"
+
+// window abre el juego en su propia ventana. done se llama al cerrarla.
+// Devuelve false si no está instalada o si falla nada más abrir.
+func window(url, dir string, done func()) bool {
+	c := exec.Command(ventana, url)
+	c.Env = append(os.Environ(), "FS_DIR="+dir)
+	if c.Start() != nil {
+		return false
+	}
+	end := make(chan error, 1)
+	go func() { end <- c.Wait() }()
+	select {
+	case e := <-end:
+		if e != nil {
+			return false
+		}
+		done()
+	case <-time.After(5 * time.Second):
+		go func() { <-end; done() }()
+	}
+	return true
+}
+
 func open(url, dir string) bool {
 	args := []string{"--app=" + url, "--user-data-dir=" + filepath.Join(dir, "navegador"), "--window-size=1280,720", "--no-first-run", "--disable-features=Translate", "--no-default-browser-check", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"}
 	for _, b := range []string{"brave-browser", "brave", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "vivaldi"} {
@@ -200,7 +225,11 @@ func main() {
 	}))
 	url := "http://" + host + "/?k=" + key
 	fmt.Println("Fish Survivors está abierto en:", url)
-	if !again && os.Getenv("FS_NOOPEN") == "" && !open(url, dir) {
+	if !again && os.Getenv("FS_NOOPEN") == "" && !window(url, dir, func() {
+		mu.Lock()
+		last = time.Now().Add(2 * time.Second)
+		mu.Unlock()
+	}) && !open(url, dir) {
 		fmt.Println("Abre esa dirección en tu navegador.")
 	}
 	for {

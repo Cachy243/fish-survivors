@@ -36,7 +36,8 @@ jobs:
           cd ../lin && cp -r ../app app && cp ../win/update.go .
           GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$V" -o ../dist/FishSurvivors-linux .
           [ "$(../dist/FishSurvivors-linux --version)" = "$V" ]
-          sh deb.sh ../dist/FishSurvivors-linux "$V" ../dist/FishSurvivors.deb
+          sh ventana.sh /tmp/ventana
+          sh deb.sh ../dist/FishSurvivors-linux "$V" ../dist/FishSurvivors.deb /tmp/ventana
           cd ../dist
           jq -n --arg v "$V" --arg s "$(sha256sum FishSurvivors.exe | cut -d' ' -f1)" --argjson z "$(stat -c %s FishSurvivors.exe)" --arg ls "$(sha256sum FishSurvivors-linux | cut -d' ' -f1)" --argjson lz "$(stat -c %s FishSurvivors-linux)" --rawfile n ../NOVEDADES.txt '{version:$v,sha256:$s,size:$z,notas:($n|rtrimstr("\n")),linux:{sha256:$ls,size:$lz}}' > version.json
           cat version.json
