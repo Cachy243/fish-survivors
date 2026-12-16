@@ -1,12 +1,27 @@
 # Fish Survivors
 
-Juego de hordas en el océano: come, evoluciona en 50 animales, explora 8 biomas y vence a 4 jefes. Para Windows 10 y 11 de 64 bits.
+Juego de hordas en el océano: come, evoluciona en 50 animales, explora 8 biomas y vence a 4 jefes. Para Windows 10 y 11, y para Linux (Zorin OS, Mint, Ubuntu), de 64 bits.
 
-**[Descargar el juego](https://github.com/Cachy243/fish-survivors/releases/latest/download/FishSurvivors.zip)**
+## Windows
+
+**[Descargar para Windows](https://github.com/Cachy243/fish-survivors/releases/latest/download/FishSurvivors.zip)**
 
 1. Extrae el .zip y abre `FishSurvivors.exe`. No se instala.
 2. Si Windows muestra un aviso azul: **Más información → Ejecutar de todas formas**.
-3. Cuando haya una versión nueva, el menú del juego mostrará el botón **Actualizar**.
+
+## Linux
+
+**[Descargar para Linux (.deb)](https://github.com/Cachy243/fish-survivors/releases/latest/download/FishSurvivors.deb)**
+
+1. Abre `FishSurvivors.deb` con doble clic y pulsa **Instalar**.
+2. Búscalo en el menú de aplicaciones como **Fish Survivors**.
+3. El juego se abre en una ventana de tu navegador. Va mejor con Chrome, Brave o Chromium.
+
+## Actualizaciones
+
+Cuando haya una versión nueva, el menú del juego mostrará el botón **Actualizar**, en Windows y en Linux.
+
+## Controles
 
 | Acción | Tecla |
 |---|---|

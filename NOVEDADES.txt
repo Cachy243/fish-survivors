@@ -1,5 +1,4 @@
-• Elige Normal o Difícil antes de empezar.
-• Normal: el jefe llega a los 4:30. Difícil: a los 2:00, con enemigos más fuertes y 50% más perlas.
-• La experiencia, la comida y las hordas van al ritmo del nuevo tiempo.
-• Al empezar una pelea de jefe tu vida se llena al máximo.
-• Contra el jefe no hay regeneración ni robo de vida: solo curan los parrys y comerte a sus secuaces.
+• ¡Ya hay versión para Linux! Zorin OS, Mint y Ubuntu, con actualizaciones desde el menú.
+• Subes de nivel más despacio: menos pausas para elegir cartas y más acción.
+• La comida y las evoluciones van igual que antes.
+• Difícil ajustado al nuevo ritmo: enemigos un poco más débiles.

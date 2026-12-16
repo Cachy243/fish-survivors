@@ -4,3 +4,6 @@ win/app/
 win/winres/
 win/*.syso
 *.exe
+lin/app/
+lin/update.go
+dist/

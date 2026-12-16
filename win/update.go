@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -21,11 +22,20 @@ var version = "0.0.0"
 const repo = "https://github.com/Cachy243/fish-survivors/releases"
 const maxExe = 200 << 20
 
+// asset es el archivo que se descarga en cada sistema
+var asset = map[string]string{"windows": "FishSurvivors.exe", "linux": "FishSurvivors-linux"}[runtime.GOOS]
+
 type manifest struct {
 	Version string `json:"version"`
 	Sha256  string `json:"sha256"`
 	Size    int64  `json:"size"`
 	Notas   string `json:"notas"`
+	Linux   *file  `json:"linux,omitempty"`
+}
+
+type file struct {
+	Sha256 string `json:"sha256"`
+	Size   int64  `json:"size"`
 }
 
 type status struct {
@@ -110,6 +120,12 @@ func (u *updater) check() {
 			e = json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&m)
 		}
 	}
+	if runtime.GOOS == "linux" { // los datos de arriba son los de Windows
+		m.Sha256, m.Size = "", 0
+		if m.Linux != nil {
+			m.Sha256, m.Size = m.Linux.Sha256, m.Linux.Size
+		}
+	}
 	if e != nil || len(m.Sha256) != 64 || m.Size <= 0 || m.Size > maxExe || !newer(m.Version, version) {
 		u.set(func(s *status) { s.St = "no" })
 		return
@@ -134,7 +150,7 @@ func (c *counter) Write(b []byte) (int, error) {
 // apply descarga la versión nueva, la comprueba y la pone en lugar de la actual
 func (u *updater) apply() error {
 	m := u.m
-	r, e := (&http.Client{Timeout: 15 * time.Minute}).Get(fmt.Sprintf("%s/download/v%s/FishSurvivors.exe", u.base, m.Version))
+	r, e := (&http.Client{Timeout: 15 * time.Minute}).Get(fmt.Sprintf("%s/download/v%s/%s", u.base, m.Version, asset))
 	if e != nil {
 		return errors.New("No hay conexión. Inténtalo otra vez.")
 	}
@@ -157,13 +173,14 @@ func (u *updater) apply() error {
 		return errors.New("La descarga llegó incompleta. Inténtalo otra vez.")
 	}
 	os.Remove(old)
-	if e = os.Rename(u.exe, old); e != nil {
+	// en Linux la primera actualización crea el archivo: puede no haber uno anterior
+	if e = os.Rename(u.exe, old); e != nil && !os.IsNotExist(e) {
 		os.Remove(tmp)
-		return errors.New("Windows no dejó cambiar el archivo: " + e.Error())
+		return errors.New("No se pudo cambiar el archivo: " + e.Error())
 	}
 	if e = os.Rename(tmp, u.exe); e != nil {
 		os.Rename(old, u.exe) // se deja todo como estaba
-		return errors.New("Windows no dejó cambiar el archivo: " + e.Error())
+		return errors.New("No se pudo cambiar el archivo: " + e.Error())
 	}
 	return nil
 }

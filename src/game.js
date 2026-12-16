@@ -22,7 +22,7 @@ export class Game{
   for(const[k,,v]of META)if(S.up[k]&&s[k]!==undefined)s[k]+=v*S.up[k];for(const id of p.hist)add(SP[id].mod);for(const k in this.pass){const d=PV[k];s[d.k]+=this.pass[k].v}for(const k in this.items){const m=IT[k].mod;if(m)for(const q in m)s[q]+=m[q]*this.items[k]}add(this.bonus);
   s.hp+=(p.tier-1)*16;s.dmg*=1+(p.tier-1)*.11;s.proj=Math.floor(s.proj+.001);s.speed=Math.min(s.speed,2.1);s.sz=(2.5+.25*(p.tier-1))*p.sp.sz;const o=this.st;this.st=s;if(o&&s.hp>o.hp)p.hp+=s.hp-o.hp;p.hp=Math.min(p.hp,s.hp)}
  addWeapon(id){const b=WP[id].b;this.weapons.push({id,lv:1,t:.3,ang:0,dmg:b.dmg,cd:b.cd,n:b.n,area:b.area,sp:b.sp,pierce:b.pierce||0,hits:new Map})}
- get req(){const l=this.p.lvl;return Math.floor(5+l*3.6+l*l*.8)}
+ get req(){const l=this.p.lvl;return Math.floor(8+l*7+l*l*2.4)}
  get freq(){return this.p.tier<10?FOODREQ[this.p.tier]:Infinity}
  gm(){return this.run.vt/60}
  rar(){const l=this.st.luck,w=[60,26*(1+l*.6),11*(1+l*1.2),3.2*(1+l*2),.7*(1+l*3)];let r=rnd(w.reduce((a,b)=>a+b));for(let i=0;i<5;i++){r-=w[i];if(r<0)return i}return 0}

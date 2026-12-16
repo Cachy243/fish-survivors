@@ -29,9 +29,9 @@ func try(t *testing.T, bad bool, code int) (*updater, string) {
 	h := sha256.Sum256([]byte(neu))
 	mux := http.NewServeMux()
 	mux.HandleFunc("/latest/download/version.json", func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(manifest{"9.0.0", hex.EncodeToString(h[:]), int64(len(neu)), "hola"})
+		json.NewEncoder(w).Encode(manifest{"9.0.0", hex.EncodeToString(h[:]), int64(len(neu)), "hola", &file{hex.EncodeToString(h[:]), int64(len(neu))}})
 	})
-	mux.HandleFunc("/download/v9.0.0/FishSurvivors.exe", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/download/v9.0.0/"+asset, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(code)
 		if bad {
 			neu = "x" + neu[1:]
@@ -84,6 +84,21 @@ func TestSinInternet(t *testing.T) {
 	u.exe = filepath.Join(t.TempDir(), "a.exe")
 	u.check()
 	if u.get().St != "no" {
+		t.Fatal(u.get())
+	}
+}
+
+// un version.json antiguo, sin datos de Linux, no debe ofrecer el .exe en Linux
+func TestSinLinux(t *testing.T) {
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		json.NewEncoder(w).Encode(manifest{"9.0.0", strings.Repeat("a", 64), 10, "x", nil})
+	}))
+	defer s.Close()
+	version = "1.0.0"
+	u := newUpdater(s.URL)
+	u.exe = filepath.Join(t.TempDir(), "a")
+	u.check()
+	if w := map[bool]string{true: "no", false: "hay"}[asset == "FishSurvivors-linux"]; u.get().St != w {
 		t.Fatal(u.get())
 	}
 }
