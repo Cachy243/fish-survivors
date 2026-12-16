@@ -1,6 +1,5 @@
-• 20 criaturas nuevas: ahora son 50, desde el Ajolote hasta el Fénix marino y Zaratán.
-• Dos animales nuevos para empezar: Caracol perla y Ajolote.
-• 4 biomas nuevos: Laguna de Perlas, Volcán Submarino, Mar Helado y Atlántida Perdida.
-• Poder del bioma con la tecla R: cada uno de los 8 biomas tiene el suyo.
-• Sorpresas en cada mapa: corrientes, anémonas que curan, lava, témpanos, runas y más.
-• Cada mar te toca con un bioma distinto, y los jefes se cansan si la pelea se alarga.
+• Elige Normal o Difícil antes de empezar.
+• Normal: el jefe llega a los 4:30. Difícil: a los 2:00, con enemigos más fuertes y 50% más perlas.
+• La experiencia, la comida y las hordas van al ritmo del nuevo tiempo.
+• Al empezar una pelea de jefe tu vida se llena al máximo.
+• Contra el jefe no hay regeneración ni robo de vida: solo curan los parrys y comerte a sus secuaces.

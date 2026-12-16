@@ -16,7 +16,7 @@ async function boot(){let sv=null;try{sv=window.nLoad?await window.nLoad():local
   full(){if(window.nFull)window.nFull();else document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})},
   applyOpt(){audio.set(save.opt);$('#fps').hidden=!save.opt.fps;size()},
   go(f){const l=$('#load');l.querySelector('b').textContent='Viajando';l.querySelector('p').textContent='Siguiente mar…';l.style.display='';l.style.opacity=1;game.state='load';setTimeout(()=>{f();l.style.opacity=0;setTimeout(()=>l.style.display='none',500)},window.__test?0:420)},
-  play(sp,lg){audio.init();ui.hide();$('#hud').hidden=false;game.start(sp,lg);game.yaw=0;h.lock()},
+  play(sp,lg,md=0){audio.init();ui.hide();$('#hud').hidden=false;game.start(sp,lg,md);game.yaw=0;h.lock()},
   menuWorld(){if(game.mi===0&&game.p===null)return;game.p=null;game.mi=0;game.fight=null;game.slow=1;wall.visible=false;bspr.begin();bspr.end();ui.card(null);for(const k of['en','pr','eb','orbs','parts','nums','zones','bolts','things'])game[k].length=0;h.setPots([]);tg.clear();h.clearFxm();world.build(0,game.M=MAPS[Math.random()*8|0],77,save.opt.det?1:.45)}};
  let own=0,scale=1,ft=16,ftT=0;const size=()=>{const q=save.opt.res,k=q?[0,1,.75,.55][q]:scale,w=innerWidth,H=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,1.5)*k);ren.setSize(w,H,false);camera.aspect=w/H;camera.updateProjectionMatrix();h.tanH=Math.tan(31*Math.PI/180)*camera.aspect};
  const game=new Game(h);h.game=game;const ui=h.ui=new UI(h);world.build(0,game.M=MAPS[window.__test?0:Math.random()*8|0],77,save.opt.det?1:.45);h.setPots([]);audio.set(save.opt);addEventListener('resize',size);h.applyOpt();
