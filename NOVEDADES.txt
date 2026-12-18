@@ -1,2 +1,10 @@
-• Linux: el juego ahora tiene su propia ventana y ya no se abre en el navegador.
-• Para tenerla, descarga e instala una vez el archivo .deb nuevo. Tu partida no se borra.
+CRYSSYMONY UPDATE
+• Hordas enormes: hasta 1050 enemigos en Normal y 1250 en Difícil.
+• Enemigos con animaciones nuevas: nadan, se inclinan, atacan, aparecen con un salto y mueren con estilo.
+• Muchos más efectos: chispas al golpear, críticos brillantes, estela del dash, columna de luz al subir de nivel y evolución épica.
+• Jefes más épicos: rayos de luz al rugir, al cambiar de fase y al morir.
+• Cada jefe ataca con personalidad:
+  - Carnaza deja trampas de dientes al embestir.
+  - Mordisco suelta rocas y abre grietas en el suelo.
+  - Leviatán muerde con rayos, deja trampas eléctricas y tiene un ataque nuevo: Espiral de plasma.
+• Experiencia y daño de los enemigos ajustados para las hordas grandes.
