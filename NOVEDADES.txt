@@ -1,3 +1,15 @@
+DESTINY OCEAN UPDATE
+• Arreglado: el mouse ya no se escapa de la ventana. La cámara solo gira con el mouse capturado; si se suelta, aparece "Haz clic para controlar la cámara" y cualquier tecla lo vuelve a capturar.
+• Armas legendarias por fusión: sube un arma a nivel 10 y ten su pasiva pareja para fusionarla (+60% daño y un efecto nuevo). 12 legendarias: Tormenta de Espuma, Fauces del Abismo, Tempestad, Erizo Titán, Marea Negra, Maelstrom, Corona de Nácar, Glaciar, Coral Viviente, Canto de Ballena, Arsenal Abisal y Legión Dorada.
+• Mascotas que pelean contigo: Pulpito, Tortuguita, Pez Linterna, Cangrejito y Delfincito. Salen de huevos (élites, minijefes y jefes) y suben hasta nivel 10.
+• Eventos del mar: Marea Roja, Banco Dorado, Tormenta Eléctrica, Gran Corriente, Minijefe Sorpresa y Lluvia de Perlas.
+• Mejoras permanentes nuevas: Huevo inicial, Segunda mascota, Catalizador, Brújula marina y Bolsillo extra (6 armas).
+• 8 peces nuevos para evolucionar: Pez cristal, Globo bomba, Pez cofre, Medusa reina, Pez víbora, Manta astral, Dragón aurora y Pez Destino.
+• Enemigos nuevos: el Globo bomba explota, el Pez cofre tiene escudo de burbuja, la Medusa reina invoca medusas y el Pez víbora salta sobre ti.
+• Mar nuevo: Océano Destiny (mar 5), con su música.
+• Jefe nuevo: Hidra Aurora, de tres cabezas, con ataques propios: triple disparo, aliento giratorio, lluvia de estrellas, espiral, prisma y cabezazo. Ahora se gana venciendo al jefe del mar 5.
+• Cartas legendarias doradas, cartas de mascota y aviso de evento en pantalla.
+
 CRYSSYMONY UPDATE
 • Hordas enormes: hasta 1050 enemigos en Normal y 1250 en Difícil.
 • Enemigos con animaciones nuevas: nadan, se inclinan, atacan, aparecen con un salto y mueren con estilo.

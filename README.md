@@ -1,6 +1,6 @@
 # Fish Survivors
 
-Juego de hordas en el océano: come, evoluciona en 50 animales, explora 8 biomas y vence a 4 jefes. Para Windows 10 y 11, y para Linux (Zorin OS, Mint, Ubuntu), de 64 bits.
+Juego de hordas en el océano: come, evoluciona en 58 animales, explora 9 biomas, cría mascotas y vence a 5 jefes. Para Windows 10 y 11, y para Linux (Zorin OS, Mint, Ubuntu), de 64 bits.
 
 ## Windows
 

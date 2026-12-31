@@ -48,3 +48,16 @@ body:has(#ui.on) #ban,body:has(#ui.on) #tm,body:has(#ui.on) #bossb,body:has(#ui.
 #bossb{left:calc(50% - 3rem)}
 .scr:has(.dex){padding:1rem;gap:.7rem}.scr:has(.dex) h2{font-size:2.1rem}.scr:has(.dex) .sub{font-size:1.05rem;max-width:none;margin-top:-.4rem}.grid.dex{gap:.35rem}.dx{padding:.15rem .2rem .3rem;font-size:.8rem}.dx img{max-height:3.9rem}
 .mds{display:flex;gap:.9rem;justify-content:center}.md{background:var(--mid);color:inherit;padding:.5rem 1.5rem;border-radius:.9rem;border:.2rem solid transparent;min-width:17rem}.md b{display:block;font:400 1.45rem Ch}.md span{font-weight:800;font-size:1rem}.md.on{background:var(--sun);color:var(--ink)}.md.f,.md:hover{border-color:var(--foam)}
+
+#evfx{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s;animation:evp 2.4s ease-in-out infinite}
+@keyframes evp{50%{filter:brightness(1.5)}}
+#evtag{position:fixed;top:5.2rem;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 .15rem 0 var(--ink),0 0 .6rem var(--ink);pointer-events:none;animation:evb 1.2s ease-in-out infinite}
+@keyframes evb{50%{transform:translateX(-50%) scale(1.08)}}
+.card.leg{border-color:#ffc233;background:linear-gradient(160deg,#3a2a08,#1a1030 60%,#2a0a34);box-shadow:0 0 1.6rem #ffc23388,inset 0 0 2rem #ffc23333;animation:legc 1.6s ease-in-out infinite}
+.card.leg h3{color:#ffd85a;text-shadow:0 0 .6rem #ffb000}
+.card.leg .im img{filter:drop-shadow(0 0 .6rem #ffc233) sepia(.6) saturate(2.2) hue-rotate(-10deg)}
+@keyframes legc{50%{box-shadow:0 0 2.6rem #ffc233cc,inset 0 0 2.6rem #ffc23355}}
+.card.pet .im img{width:9rem;image-rendering:pixelated}
+.card.pet{background:linear-gradient(160deg,#20123a,#0e2a3a)}
+#dou{display:inline-block;margin:.2rem auto .8rem;padding:.25rem 1rem;border-radius:2rem;font-weight:900;letter-spacing:.05em;color:#fff;background:linear-gradient(90deg,#ff5ad0,#6ff0ff,#ffd84a,#ff5ad0);background-size:300% 100%;animation:dou 4s linear infinite;text-shadow:0 .1rem 0 #3a1060;box-shadow:0 0 1rem #ff5ad088}
+@keyframes dou{to{background-position:300% 0}}

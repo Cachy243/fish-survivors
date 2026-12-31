@@ -157,8 +157,29 @@ BM.leviatan=()=>{const g=new G(),c=hex(0x1467a8),d=hex(0x0b2f66),b=hex(0xbff6ff)
   jaws(g,{up:[[.1,.22,0],[.6,.24,0],[1.14,.14,0]],r0:.34,r1:.15,cu:u=>u>.7?hex(0x1f86cc):c,lo:[[.08,-.12,0],[.55,-.2,0],[1.02,-.16,0]],q0:.24,q1:.12,cl:()=>b,t:.2,n:7});
   g.both(z=>{g.eye(.42,.46,z*.26,.13,{angry:1,lid:d,w:0xfff04a,p:0x30060c});g.tube([[.1,.5,z*.2],[-.3,.86,z*.36],[-.75,1.0,z*.36],[-1.05,.92,z*.28]],.11,.012,bone,9);g.tube([[.32,.56,z*.16],[.12,.8,z*.26],[-.08,.86,z*.3]],.065,.01,bone,7);g.fin([[.0,.2,z*.4],[-.1,.66,z*.82],[-.4,.5,z*1.02],[-.52,.16,z*.98],[-.4,-.16,z*.8],[-.15,-.1,z*.42]],f,gl);g.tube([[1.14,.14,z*.12],[1.34,-.06,z*.42],[1.1,-.3,z*.72],[.72,-.36,z*.82]],.034,.008,gl,6);g.ball(1.27,.2,z*.07,.035,.03,.03,d,6);g.cone([.0,-.2,z*.22],[-.2,-.5,z*.3],.07,bone,6)});
   for(let i=0;i<4;i++)g.fin([[.14-i*.3,.54-i*.03,0],[-.1-i*.3,.96-i*.08,0],[-.24-i*.3,.9-i*.08,0],[-.18-i*.3,.48-i*.02,0]],f,gl);g.ball(.44,.6,0,.08,.1,.08,gl,8);return g};
-export const BWOB={carnaza:0,mordisco:0,kraken:6,leviatan:7};
-export const BPIV={carnaza:[.22,-.12],mordisco:[.28,-.08],kraken:[0,0],leviatan:[.1,0]};
+
+// ---- Destiny Ocean ----
+function tint(g,f){for(let i=0;i<g.c.length;i+=3){const r=f([g.c[i],g.c[i+1],g.c[i+2]],g.p[i],g.p[i+1],g.p[i+2]);g.c[i]=r[0];g.c[i+1]=r[1];g.c[i+2]=r[2]}return g}
+K.cristal=()=>fish({h:.46,w:.2,back:0x9fe9ff,belly:0xe9fbff,fin:0x7fd2ff,edge:0xffffff,tail:'fork',ts:.46,peak:.5,eye:[.6,.28,.11],white:0xffffff,paint:(x,s,c)=>Math.abs(Math.sin(x*9+s*7))>.86?hex(0xffffff):Math.sin(x*6-s*9)>.6?hex(0xc8a8ff):c,dorsal:[[-.5,.35,.3,-.16],[-.45,.2,.2,-.1,1]],extra:g=>{for(let i=0;i<5;i++){const x=.3-i*.22;g.cone([x,.36-i*.02,0],[x-.12,.62-i*.03,0],.06,hex(i%2?0xc8a8ff:0xe9fbff),5)}}});
+K.globobomba=()=>tint(K.globo(),(c,x,y)=>y<-.2?c:[c[1]*.45+.08,c[0]*.85+.1,c[2]*.35+.08]);
+K.cofre=()=>fish({h:.5,w:.46,back:0x8a5a2a,belly:0xf2d48a,fin:0xffc23a,edge:0x5a3412,tail:'round',ts:.3,peak:.45,ped:.5,blunt:.2,nose:.7,eye:[.38,.3,.13],paint:(x,s,c)=>(Math.abs(((x*5)%1+1)%1-.5)<.06||Math.abs(s)<.05)?hex(0xffd84a):c,dorsal:[[-.4,.2,.12,-.05]],extra:g=>{for(let i=0;i<3;i++)g.ball(-.2+i*.25,.48,0,.07,.07,.07,hex(0x6ff0ff),8);g.cone([.1,.5,.0],[.05,.75,0],.08,hex(0xffd84a),6)}});
+K.medusareina=()=>{const g=jelly({c:0xff6ad5,e:0x9a2fd0,t:0xffd84a,hi:0xffe0ff,st:10,arms:14,len:1.5,eye:.13});for(let i=0;i<7;i++){const a=i/7*Math.PI*2;g.cone([Math.cos(a)*.42,.82,Math.sin(a)*.42],[Math.cos(a)*.5,1.12,Math.sin(a)*.5],.07,hex(0xffd84a),5);g.ball(Math.cos(a)*.5,1.13,Math.sin(a)*.5,.045,.045,.045,hex(0x6ff0ff),6)}return g};
+K.vibora=()=>fish({h:.3,w:.22,back:0x1a0f2e,belly:0x3a2a5e,fin:0x120a20,edge:0xff3aa8,tail:'fork',ts:.4,tl:-1.05,nose:.9,peak:.7,ped:.12,angry:1,white:0xff9af0,eye:[.6,.3,.1],teeth:[.5,.9,-.12,9,.3],mouth:0x300018,paint:(x,s,c)=>s<-.3&&Math.sin(x*28)>.3?hex(0xff3aa8):c,dorsal:[[-.7,-.2,.18,-.1]],extra:g=>{g.tube([[.55,.25,0],[.6,.6,0],[.85,.72,0]],.025,.015,hex(0x120a20),5);g.ball(.88,.7,0,.08,.08,.08,hex(0xff3aa8),8)}});
+K.manta=()=>tint(K.raya(),(c,x,y,z)=>{const k=c[0]+c[1]+c[2];return k>2.4?[.85,.95,1]:Math.sin(x*11)*Math.sin(z*9)>.7?[1,.85,.45]:[c[2]*.35+.08,c[1]*.25+.06,c[2]*.75+.15]});
+K.aurora=()=>tint(K.dragon(),(c,x,y,z)=>{const k=(c[0]+c[1]+c[2])/3,h=Math.sin(x*3+z*2);return h>.3?[.35+k*.3,.95,.85]:h>-.3?[.65,.5+k*.3,1]:[1,.55+k*.3,.85]});
+K.destinia=()=>fish({h:.48,w:.3,back:0x3a1fa8,belly:0xffd6f4,fin:0xff7ad9,edge:0xfff2a0,fluke:0,tail:'fork',ts:.62,tl:-.95,nose:.95,peak:.55,eye:[.58,.24,.12],white:0xffffff,paint:(x,s,c)=>{const t=Math.sin(x*14+s*9);return t>.85?hex(0xfff2a0):s>.2&&Math.sin(x*5)>.2?hex(0x6ff0ff):c},dorsal:[[-.6,.45,.42,-.2],[-.5,.25,.3,-.15,1]],pec:[.25,.5,.22,-.4,.5],extra:g=>{for(let i=0;i<5;i++){const a=-.6+i*.3;g.cone([.2,.4,0],[.2+Math.sin(a)*.45,.4+Math.cos(a)*.6,0],.04,hex(0xfff2a0),5);g.ball(.2+Math.sin(a)*.47,.4+Math.cos(a)*.63,0,.05,.05,.05,hex(0xffffff),6)}}});
+BM.hidra=()=>{const g=new G(),c=hex(0x6b2fc0),d=hex(0x2a0f5e),b=hex(0xffd2f0),gl=hex(0x6ff0ff),f=hex(0xff5ad0),gold=hex(0xffd84a);
+  g.loft([[-1.1,0,.06,.06],[-.8,.02,.3,.3],[-.4,.04,.46,.44],[.0,.06,.5,.48],[.3,.08,.4,.4],[.45,.1,.26,.26]],(u,s,x)=>s<-.4?b:Math.sin(x*14+s*5)>.6?d:c,18);
+  jaws(g,{up:[[.38,.3,0],[.78,.36,0],[1.12,.26,0]],r0:.24,r1:.11,cu:()=>c,lo:[[.36,.06,0],[.72,.0,0],[1.04,.08,0]],q0:.18,q1:.09,cl:()=>b,t:.15,n:6});
+  g.both(z=>{g.eye(.72,.48,z*.17,.1,{angry:1,lid:d,w:0xfff2a0,p:0x30060c});g.cone([.6,.52,z*.12],[.35,.86,z*.2],.06,gold,6);
+    const N=[[.15,.2,z*.3],[.1,.7,z*.62],[.3,1.05,z*.78],[.6,1.12,z*.82]];g.tube(N,.15,.1,c,9);
+    g.ball(.74,1.12,z*.82,.27,.22,.21,c,12);g.tube([[.86,1.14,z*.82],[1.2,1.08,z*.82]],.15,.08,c,8);g.tube([[.86,1.0,z*.82],[1.14,.96,z*.82]],.1,.06,b,8);g.eye(.86,1.26,z*(.82+.14),.095,{angry:1,lid:d,w:0xfff2a0,p:0x30060c});
+    for(let k=0;k<5;k++)g.cone([.92+k*.05,1.04,z*(.78+.04*(k%2))],[.93+k*.05,.96,z*.8],.025,hex(0xffffff),4);g.cone([.66,1.3,z*.82],[.46,1.62,z*.88],.07,gold,5);g.cone([.74,1.32,z*.9],[.64,1.6,z*1.0],.05,gold,5);
+    g.fin([[-.1,.2,z*.42],[-.2,.6,z*.9],[-.55,.5,z*1.1],[-.7,.16,z*1.0],[-.5,-.12,z*.7]],f,gl);g.ball(-.3,.3,z*.45,.05,.05,.05,gl,6)});
+  for(let i=0;i<6;i++)g.fin([[.2-i*.24,.5-i*.04,0],[.05-i*.24,.86-i*.06,0],[-.08-i*.24,.82-i*.06,0],[-.05-i*.24,.46-i*.03,0]],f,gl);
+  g.fin([[-1.0,0,0],[-1.45,.45,0],[-1.6,.35,0],[-1.3,0,0],[-1.6,-.35,0],[-1.45,-.45,0]],f,gl);return g};
+export const BWOB={carnaza:0,mordisco:0,kraken:6,leviatan:7,hidra:0};
+export const BPIV={carnaza:[.22,-.12],mordisco:[.28,-.08],kraken:[0,0],leviatan:[.1,0],hidra:[.38,.18]};
 export const MODELS=K;
 // Cómo se mueve: 0 lateral, 1 pulso, 2 aleteo, 3 patas, 4 vertical, 5 ondulado largo
-export const WOB={medusita:1,medusa:1,cangrejo:3,camaron:3,caballito:4,calamar:1,calamarg:1,pulpo:1,kraken:1,tortuga:2,raya:2,delfin:4,narval:4,orca:4,cachalote:4,cosmica:4,anguila:5,leviatan:5,tentaculo:6,levseg:8,levcola:0,caracol:3,ajolote:0,estrella:3,erizo:1,volador:2,nutria:4,pinguino:2,sepia:5,foca:4,dragon:5,cocodrilo:0,morsa:4,plesio:2,fenix:2,zaratan:2};
+export const WOB={cristal:0,globobomba:0,cofre:0,medusareina:1,vibora:5,manta:2,aurora:5,destinia:0,medusita:1,medusa:1,cangrejo:3,camaron:3,caballito:4,calamar:1,calamarg:1,pulpo:1,kraken:1,tortuga:2,raya:2,delfin:4,narval:4,orca:4,cachalote:4,cosmica:4,anguila:5,leviatan:5,tentaculo:6,levseg:8,levcola:0,caracol:3,ajolote:0,estrella:3,erizo:1,volador:2,nutria:4,pinguino:2,sepia:5,foca:4,dragon:5,cocodrilo:0,morsa:4,plesio:2,fenix:2,zaratan:2};

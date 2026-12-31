@@ -1,6 +1,6 @@
 import * as T from 'three';
 import{MODELS,WOB,BM,BWOB,BPIV}from'./models.js';
-export const CELL=128,COLS=32,ASZ=4096,AH=4736,DIRS=5,FR=4,PITCH=.38;
+export const CELL=128,COLS=32,ASZ=4096,AH=5376,DIRS=5,FR=4,PITCH=.38;
 const VS=`attribute vec3 color;attribute float part;uniform float jaw,amp;uniform vec2 piv;varying vec3 vC,vN;uniform float ph,mode;uniform float scl;uniform vec3 off;
 void main(){vec3 p=position;float s=sin(ph);if(part>.5&&part<1.5){vec2 q=p.xy-piv;float c=cos(jaw),n=sin(jaw);p.xy=piv+vec2(q.x*c+q.y*n,q.y*c-q.x*n);}
 if(mode<.5){float k=clamp((.35-p.x)/1.2,0.,1.4);p.z+=sin(ph+p.x*2.6)*k*k*.2;}
